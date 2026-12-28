@@ -1,35 +1,35 @@
 # supa-tools
 
-Браузерные инструменты разработчика и обработки данных: форматтеры JSON/YAML/XML,
-CSV ↔ JSON, Base64, URL, JWT, хеши, пароли, UUID, регулярные выражения, Markdown,
-сравнение и сортировка текста, Unix-время, конвертер единиц, cron, подсети IP,
-цвета и градиенты, QR-коды, favicon и конвертация изображений.
+browser-based developer and data tools: json/yaml/xml formatters,
+csv ↔ json, base64, url, jwt, hashes, passwords, uuid, regular expressions, markdown,
+text diff and sorting, unix time, unit converter, cron, ip subnets,
+colors and gradients, qr codes, favicon and image conversion.
 
-## Что внутри
+## what's inside
 
-- Svelte 5 + Vite + TypeScript.
-- Все вычисления выполняются в браузере; серверная часть, аккаунты и база данных не нужны.
-- `web/tools-catalog.ts` — каталог инструментов и разделы.
-- `web/tools-core.ts`, `web/tools-data.ts`, `web/tools-images.ts` — реализации.
-- `web/tools.svelte` — интерфейс каталога и отдельных инструментов.
-- `shared/client.ts` — тема, язык (RU/EN), уведомления и Markdown-предпросмотр.
+- svelte 5 + vite + typescript.
+- all computations run in the browser; no server, accounts or database are required.
+- `web/tools-catalog.ts` — tool catalog and sections.
+- `web/tools-core.ts`, `web/tools-data.ts`, `web/tools-images.ts` — implementations.
+- `web/tools.svelte` — catalog and individual tool ui.
+- `shared/client.ts` — theme, language (ru/en), notifications and markdown preview.
 
-## Запуск
+## running
 
 ```bash
 npm install
 npm run dev      # http://127.0.0.1:5173
-npm run build    # статика в dist/
+npm run build    # static files in dist/
 npm run preview
 npm run check    # svelte-check
 ```
 
-Для продакшена раздавай `dist/` любым статическим сервером. Маршруты инструментов
-(`/json`, `/base64`, …) клиентские: настрой SPA-фолбэк всех путей на `index.html`.
-При размещении в подкаталоге задай `base` в `vite.config.ts`.
+for production, serve `dist/` with any static server. tool routes
+(`/json`, `/base64`, …) are client-side: configure an spa fallback for all paths to `index.html`.
+when hosting under a subdirectory, set `base` in `vite.config.ts`.
 
-## Ограничения
+## limitations
 
-В этот репозиторий не вошли серверные функции исходного набора: распознавание музыки,
-конвертация медиа через ffmpeg, сетевые проверки, обмен файлами/ссылками и синхронизация
-с аккаунтом. Исходники распространяются без персональных данных и внутренних настроек.
+this repository does not include the server-side features of the original suite: music recognition,
+media conversion via ffmpeg, network checks, file/link sharing and account sync.
+the sources are distributed without personal data or internal settings.
